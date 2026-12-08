@@ -1351,6 +1351,44 @@ select optgroup {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.server-credential-source-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#server-credential-source {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#server-credential-manage-btn {
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.server-credential-ref-card {
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--control-radius, 6px);
+  background: var(--bg-elevated);
+}
+
+.cred-card {
+  border-radius: var(--card-radius, 8px);
+}
+
+.cred-fp-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
 .server-modal-actions {
   display: flex;
   justify-content: flex-end;
@@ -2020,6 +2058,10 @@ html[data-ui-motion='none'] .auth-aurora::after {
   margin-top: 20px;
 }
 
+.app-dialog__actions:has(.app-dialog__button--alternative:not([hidden])) {
+  flex-wrap: wrap;
+}
+
 .app-dialog__button {
   min-width: 86px;
   padding: 9px 16px;
@@ -2040,13 +2082,15 @@ html[data-ui-motion='none'] .auth-aurora::after {
   outline-offset: 2px;
 }
 
-.app-dialog__button--cancel {
+.app-dialog__button--cancel,
+.app-dialog__button--alternative {
   color: var(--text-muted);
   background: transparent;
   border: 1px solid var(--border-strong);
 }
 
-.app-dialog__button--cancel:hover {
+.app-dialog__button--cancel:hover,
+.app-dialog__button--alternative:hover {
   color: var(--on-surface);
   border-color: var(--text-muted);
 }

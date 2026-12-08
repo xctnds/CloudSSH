@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.14.7] - 2026-12-08
+
+### Fixed
+
+- **SSH 主机指纹误报**：协商时优先使用已知主机密钥类型。已保存的 RSA 密钥仍可用时，即使服务器新增 Ed25519，也会优先用 RSA-SHA2 验证原指纹。实际指纹不匹配仍会阻断，不自动替换信任记录。关联 Issue：[#234](https://github.com/newbietan/CloudSSH/issues/234)。
+- **旧指纹兼容**：保留存量指纹，验签且与原指纹匹配后自动补记类型。已经遇到该误报的旧 RSA 记录可在原确认弹窗中选择「用 RSA-SHA2 验证原指纹」，只补记类型，不改变信任的指纹。
+
+## [2.14.6] - 2026-12-08
+
+### Added
+
+- **SSH 凭据库（Credential Library）**：支持将多台服务器共用的 SSH 私钥（含可选 OpenSSH 用户证书）或密码集中保存至用户级凭据库，沿用现有 `UserDBDO` AES-256-GCM 加密方案且永不向前端回传明文或密文；私钥保存与轮换时提前校验格式并计算算法类型及 `SHA256` 公钥指纹，方便运维核对与一键复制。关联 Issue：[#231](https://github.com/newbietan/CloudSSH/issues/231)。
+- **服务器引用与一键轮换**：添加或编辑服务器时可在「密码」「私钥」模式顶部切换「凭据来源」，二选一引用凭据库条目或保留服务器独立凭据（100% 向后兼容）；克隆引用凭据库的服务器自动保留引用。在凭据库轮换密文前弹出受影响服务器台数确认，保存后立即对普通 SSH、多级跳板机、一次性 SSH 分享、MCP 无头执行及原生移动端直连生效，并同步清理受影响的未消费连接令牌、失效 MCP 连接池及刷新移动端修订号。
+- **引用审计与删除保护**：凭据库列表展示每条凭据被多少台服务器引用，支持展开关联服务器名称并在服务器列表中一键筛选；删除仍被引用的凭据时返回 `409` 拦截并列出占用服务器，避免破坏已有连接配置。
+
 ## [2.14.5] - 2026-12-07
 
 ### Added

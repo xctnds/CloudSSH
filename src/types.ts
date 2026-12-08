@@ -41,7 +41,15 @@ export interface AuthResult {
   partialSuccess?: boolean;
 }
 
-export interface SSHConnectionConfig {
+interface SSHHostKeyPin {
+  expectedFingerprint?: string;
+  /** Verified wire key type, used only to order the KEXINIT algorithms. */
+  expectedHostKeyType?: string;
+  /** Explicit one-shot verification of an existing legacy pin via RSA-SHA2. */
+  verifyLegacyRsa?: boolean;
+}
+
+export interface SSHConnectionConfig extends SSHHostKeyPin {
   host: string;
   port: number;
   username: string;
@@ -52,7 +60,6 @@ export interface SSHConnectionConfig {
   certificate?: string;
   cols?: number;
   rows?: number;
-  expectedFingerprint?: string;
   /** Path-scoped known-host identity; defaults to host for direct connections. */
   knownHostIdentity?: string;
   userId?: string;
@@ -113,7 +120,7 @@ export interface SSHSessionPolicy {
   sessionExpiresAt: number;
 }
 
-export interface SSHJumpHostConfig {
+export interface SSHJumpHostConfig extends SSHHostKeyPin {
   serverId: number;
   name: string;
   host: string;
@@ -124,7 +131,6 @@ export interface SSHJumpHostConfig {
   privateKey: string;
   /** 可选 OpenSSH 用户证书 */
   certificate?: string;
-  expectedFingerprint?: string;
   knownHostIdentity: string;
 }
 
@@ -237,6 +243,10 @@ export interface ServerConfig {
   port: number;
   username: string;
   auth_method: 'password' | 'publickey' | 'none';
+  /** 引用的凭据库条目 ID；NULL 表示使用服务器独立凭据 */
+  credential_id?: number | null;
+  /** 引用的凭据库条目名称（列表查询 JOIN 返回） */
+  credential_name?: string | null;
   /** 用户手动指定的区域偏好；空表示 Auto（依赖系统推断的 inferred_hint） */
   region?: string | null;
   /** 系统在保存/更新服务器时通过第三方 IPinfo 自动推断并持久化的 hint */
